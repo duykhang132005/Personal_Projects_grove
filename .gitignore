@@ -27,3 +27,9 @@ dist-ssr
 LOCAL.md
 CHECKPOINT.md
 *.local.md
+
+# Local lint and test files
+.oxlintrc.json
+vitest.config.ts
+*.test.ts
+*.test.tsx
