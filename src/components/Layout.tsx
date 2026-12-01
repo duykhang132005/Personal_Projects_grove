@@ -4,6 +4,8 @@ import { useGrove } from '../context/useGrove';
 import { UndoToast } from './UndoToast';
 import { NewTaskModal } from './NewTaskModal';
 import { ShortcutHelp } from './ShortcutHelp';
+import { ModePanel } from './ModePanel';
+import { useSession } from '../context/session-context';
 import { todayKey } from '../utils/garden';
 
 interface QuickAddDefaults {
@@ -51,6 +53,7 @@ export function Layout() {
   const { exportData, importData, resetDataWithUndo, showNotice } = useGrove();
   const fileRef = useRef<HTMLInputElement>(null);
   const { getProject } = useGrove();
+  const { mode } = useSession();
   const location = useLocation();
   const navigate = useNavigate();
   // Defaults for the shortcut popup; null while it is closed
@@ -159,6 +162,7 @@ export function Layout() {
           ))}
         </ul>
         <div className="sidebar-footer">
+          <ModePanel />
           <button type="button" className="btn btn-ghost btn-sm" onClick={handleExport}>
             Export JSON
           </button>
@@ -184,13 +188,16 @@ export function Layout() {
           >
             Shortcuts <kbd aria-hidden>?</kbd>
           </button>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={resetDataWithUndo}
-          >
-            Reset sample
-          </button>
+          {/* Resetting a synced account would replace real tasks everywhere */}
+          {mode.kind === 'demo' && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={resetDataWithUndo}
+            >
+              Reset sample
+            </button>
+          )}
         </div>
       </aside>
       <main className="main">

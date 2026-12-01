@@ -3,6 +3,8 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    # Backend-only changes (api/) do not need a Pages redeploy.
+    paths-ignore: ['api/**']
   workflow_dispatch:
 
 permissions:
@@ -34,6 +36,9 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: /Personal_Projects_grove/
+          # Optional repository variables; when unset, sign-in stays hidden
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

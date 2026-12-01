@@ -33,3 +33,8 @@ CHECKPOINT.md
 vitest.config.ts
 *.test.ts
 *.test.tsx
+
+# Local env (copy .env.example to .env.local)
+.env
+.env.*
+!.env.example

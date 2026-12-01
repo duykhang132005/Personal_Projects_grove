@@ -35,6 +35,9 @@ import {
   todayKey,
 } from '../utils/garden';
 import { restoreDeletedProject, restoreDeletedTask } from '../utils/undoRestore';
+import { STORAGE_KEY } from '../data/storage';
+import type { Account } from '../data/session';
+import { useSync } from '../hooks/useSync';
 
 function emptyTask(title: string): Task {
   const now = new Date().toISOString();
@@ -94,8 +97,23 @@ function withGarden(data: GroveData): GroveData {
   };
 }
 
-export function GroveProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<GroveData>(() => withGarden(loadData()));
+interface GroveProviderProps {
+  children: ReactNode;
+  /** localStorage key for this mode's data */
+  storageKey?: string;
+  /** Start with sample tasks when the key is empty (demo) */
+  seed?: boolean;
+  /** Signed-in account to sync; null keeps everything in this browser */
+  account?: Account | null;
+}
+
+export function GroveProvider({
+  children,
+  storageKey = STORAGE_KEY,
+  seed = true,
+  account = null,
+}: GroveProviderProps) {
+  const [data, setData] = useState<GroveData>(() => withGarden(loadData(storageKey, seed)));
   const [ready, setReady] = useState(false);
   const [toasts, setToasts] = useState<ToastState[]>([]);
   // Restore functions for visible Undo toasts, keyed by toast id
@@ -113,10 +131,19 @@ export function GroveProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(t);
   }, []);
 
+  // Server changes arrive here already merged; the engine knows they are not local edits
+  const applyRemote = useCallback((next: GroveData) => {
+    dataRef.current = next;
+    setData(next);
+  }, []);
+  const { status: syncStatus, engine } = useSync(account, storageKey, dataRef, applyRemote);
+  const syncNow = useCallback(() => engine.current?.syncNow(), [engine]);
+
   useEffect(() => {
-    saveData(data);
+    saveData(data, storageKey);
     dataRef.current = data;
-  }, [data]);
+    engine.current?.noteLocal(data);
+  }, [data, storageKey, engine]);
 
   const rollGarden = useCallback((garden: GardenState | undefined): GardenState => {
     return ensureGardenWeek(garden ?? createFreshGarden());
@@ -344,7 +371,7 @@ export function GroveProvider({ children }: { children: ReactNode }) {
   const exportData = useCallback(() => exportJson(withGarden(data)), [data]);
 
   const importData = useCallback((json: string) => {
-    const imported = withGarden(importJson(json));
+    const imported = withGarden(importJson(json, storageKey));
     const snapshot = data;
     setData(imported);
     // Imported data replaces everything, so pending Undo toasts no longer apply
@@ -352,11 +379,11 @@ export function GroveProvider({ children }: { children: ReactNode }) {
     openActions.current.clear();
     setToasts([]);
     openToast('Data imported', 'undo', () => setData(snapshot));
-  }, [data, openToast]);
+  }, [data, openToast, storageKey]);
 
   const resetData = useCallback(() => {
-    setData(withGarden(resetToSeed()));
-  }, []);
+    setData(withGarden(resetToSeed(storageKey)));
+  }, [storageKey]);
 
   // Targeted undo: puts back only the deleted task (same id, same position),
   // so XP and edits made while the toast is showing are kept.
@@ -489,6 +516,8 @@ export function GroveProvider({ children }: { children: ReactNode }) {
       runToastAction,
       resetData,
       resetDataWithUndo,
+      syncStatus,
+      syncNow,
     }),
     [
       ready,
@@ -514,6 +543,8 @@ export function GroveProvider({ children }: { children: ReactNode }) {
       runToastAction,
       resetData,
       resetDataWithUndo,
+      syncStatus,
+      syncNow,
     ]
   );
 

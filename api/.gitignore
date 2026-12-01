@@ -1,0 +1,16 @@
+# Local settings and secrets
+.env
+
+# SQLite databases and their side files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Build output
+/server
+/server.exe
+*.exe
+*.test
+*.out
+/bin/

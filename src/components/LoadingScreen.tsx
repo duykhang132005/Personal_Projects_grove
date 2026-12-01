@@ -7,9 +7,7 @@ export function LoadingScreen({ fading = false }: Props) {
   return (
     <div
       className={`grove-loader${fading ? ' grove-loader--out' : ''}`}
-      role="status"
-      aria-live="polite"
-      aria-label="Loading Grove"
+      aria-hidden="true"
     >
       <div className="grove-loader__glow" aria-hidden="true" />
       <div className="grove-loader__mark" aria-hidden="true">

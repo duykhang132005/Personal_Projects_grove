@@ -28,6 +28,19 @@ Grove is a calm, nature-themed personal todo app that lives in your browser. Org
 
 Everything stays private in your own browser with no account or server required. Use the sidebar buttons to export a backup file, import one later, or reset to the sample tasks.
 
+When sign-in is set up, the first visit asks you to pick one:
+
+- **Try the demo:** sample tasks saved only in this browser. Demo data is never uploaded.
+- **Sign in with Google:** your own tasks, saved in this browser and synced to the Grove server so your other devices stay in step. Grove keeps working offline and sends your changes when you are back online.
+
+The sidebar shows which mode you are in and lets you switch or sign out. Export and import work in both modes, so you can move demo tasks into your account by exporting them in demo mode and importing them after you sign in. Tasks saved before sign-in existed become your demo data.
+
+The `api/` folder holds the sync server. Grove works fully without it.
+
+### Turning on sign-in (developers)
+
+Copy `.env.example` to `.env.local` and set `VITE_API_URL` (the API address) and `VITE_GOOGLE_CLIENT_ID` (your Google OAuth web client id). If either is empty, sign-in stays hidden. For GitHub Pages, add both as repository variables (Settings > Secrets and variables > Actions > Variables); the deploy workflow passes them to the build.
+
 ## License
 
 MIT License. Copyright (c) 2026 Khang Nguyen. See [LICENSE](LICENSE).

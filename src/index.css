@@ -1925,3 +1925,145 @@ textarea {
   padding: 0.05em 0.35em;
   border-radius: 4px;
 }
+
+/* Welcome choice (first visit when sign-in is configured) */
+.welcome {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--leaf-dark);
+  margin-top: 0.5rem;
+}
+
+.welcome-lead {
+  color: var(--bark);
+}
+
+.welcome-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.welcome-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--mist);
+}
+
+.welcome-option h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--leaf-dark);
+}
+
+.welcome-option .btn {
+  min-height: 44px;
+}
+
+.google-btn-slot {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Sidebar mode switch and sync status */
+.mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.6rem 0.65rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--parchment);
+}
+
+.mode-label {
+  font-weight: 600;
+  color: var(--leaf-dark);
+  font-size: 0.9rem;
+}
+
+.mode-detail {
+  font-size: 0.8rem;
+  color: var(--earth);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--bark);
+}
+
+.sync-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--low);
+}
+
+.sync-status--idle .sync-dot {
+  background: var(--done);
+}
+
+.sync-status--syncing .sync-dot,
+.sync-status--waking .sync-dot {
+  background: var(--high);
+}
+
+.sync-status--error .sync-dot,
+.sync-status--signin .sync-dot {
+  background: var(--urgent);
+}
+
+@media (max-width: 900px) {
+  .sidebar-footer {
+    flex-wrap: wrap;
+  }
+  .mode-panel {
+    flex-basis: 100%;
+    margin-bottom: 0;
+  }
+}

@@ -6,6 +6,7 @@ import type {
   Task,
   TaskInput,
 } from '../types';
+import type { SyncStatus } from '../data/sync';
 
 export type ToastKind = 'undo' | 'info' | 'error';
 
@@ -51,6 +52,9 @@ export interface GroveContextValue {
   resetData: () => void;
   /** Resets to sample data; Undo restores a full snapshot (whole-data action). */
   resetDataWithUndo: () => void;
+  /** Sync state for a signed-in account; null in demo mode */
+  syncStatus: SyncStatus | null;
+  syncNow: () => void;
 }
 
 export const GroveContext = createContext<GroveContextValue | null>(null);
