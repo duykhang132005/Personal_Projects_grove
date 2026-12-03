@@ -26,7 +26,7 @@ Grove is a calm, nature-themed personal todo app that lives in your browser. Org
 
 ## Your data
 
-Everything stays private in your own browser with no account or server required. Use the sidebar buttons to export a backup file, import one later, or reset to the sample tasks.
+When you use the demo, or when sign-in is not set up, everything stays private in your own browser with no account or server required. Use the sidebar buttons to export a backup file, import one later, or reset to the sample tasks.
 
 When sign-in is set up, the first visit asks you to pick one:
 

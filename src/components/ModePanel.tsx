@@ -27,10 +27,11 @@ export function ModePanel() {
         {lastAccount ? (
           <button
             type="button"
-            className="btn btn-secondary btn-sm"
+            className="btn btn-secondary btn-sm mode-switch-btn"
+            title={lastAccount.email}
             onClick={() => switchToAccount(lastAccount)}
           >
-            Switch to {lastAccount.email}
+            <span className="mode-switch-label">Switch to {lastAccount.email}</span>
           </button>
         ) : (
           <button type="button" className="btn btn-secondary btn-sm" onClick={chooseAgain}>
@@ -53,7 +54,7 @@ export function ModePanel() {
           {STATUS_TEXT[syncStatus]}
         </p>
       )}
-      {syncStatus === 'signin' && <GoogleButton width={200} />}
+      {syncStatus === 'signin' && <GoogleButton width={180} />}
       <div className="mode-actions">
         <button type="button" className="btn btn-secondary btn-sm" onClick={switchToDemo}>
           Switch to demo

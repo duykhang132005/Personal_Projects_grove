@@ -2022,6 +2022,18 @@ textarea {
   white-space: nowrap;
 }
 
+.mode-switch-btn {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mode-switch-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: nowrap;
+}
+
 .mode-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2065,5 +2077,8 @@ textarea {
   .mode-panel {
     flex-basis: 100%;
     margin-bottom: 0;
+  }
+  .mode-panel .btn-sm {
+    min-height: 44px;
   }
 }
