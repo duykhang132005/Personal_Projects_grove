@@ -11,3 +11,13 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>
 );
+// Production only: register the offline service worker after load, scoped to
+// the base path. Dev (npm run dev) never registers it.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    const base = import.meta.env.BASE_URL;
+    navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {
+      // Offline support is optional; the app works without it
+    });
+  });
+}

@@ -37,6 +37,8 @@ The sidebar shows which mode you are in and lets you switch or sign out. Export 
 
 The `api/` folder holds the sync server. Grove works fully without it.
 
+You can also install Grove as an app: use Add to Home Screen on your phone, or the Install app option in your desktop browser. Once installed, it opens in its own window and keeps working offline.
+
 ### Turning on sign-in (developers)
 
 Copy `.env.example` to `.env.local` and set `VITE_API_URL` (the API address) and `VITE_GOOGLE_CLIENT_ID` (your Google OAuth web client id). If either is empty, sign-in stays hidden. For GitHub Pages, add both as repository variables (Settings > Secrets and variables > Actions > Variables); the deploy workflow passes them to the build.
