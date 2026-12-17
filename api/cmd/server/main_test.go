@@ -63,3 +63,28 @@ func TestParseBool(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadConfigTurso(t *testing.T) {
+	tests := []struct {
+		name      string
+		url       string
+		token     string
+		wantURL   string
+		wantToken string
+	}{
+		{"unset means local file", "", "", "", ""},
+		{"url and token", "libsql://grove-example.turso.io", "secret-token", "libsql://grove-example.turso.io", "secret-token"},
+		{"surrounding spaces trimmed", "  libsql://grove-example.turso.io ", " tok ", "libsql://grove-example.turso.io", "tok"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("TURSO_DATABASE_URL", tt.url)
+			t.Setenv("TURSO_AUTH_TOKEN", tt.token)
+			cfg := loadConfig()
+			if cfg.TursoURL != tt.wantURL || cfg.TursoToken != tt.wantToken {
+				t.Errorf("got url %q token set=%v, want url %q token set=%v",
+					cfg.TursoURL, cfg.TursoToken != "", tt.wantURL, tt.wantToken != "")
+			}
+		})
+	}
+}

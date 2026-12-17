@@ -25,12 +25,9 @@ import (
 //go:embed migrations/*.sql
 var migrationFS embed.FS
 
-// SQLite is the Store backed by a single SQLite file.
-//
-// All queries use plain database/sql with standard SQL, so moving to Turso
-// later should mostly mean opening a libSQL driver in OpenSQLite instead
-// (for example github.com/tursodatabase/libsql-client-go with a libsql://
-// URL). The query code below would stay the same.
+// SQLite is the Store backed by SQLite: a local file (modernc.org/sqlite) or
+// a remote Turso database (libsql driver, see turso.go). Both speak
+// database/sql, so every query below is shared by the two.
 type SQLite struct {
 	db *sql.DB
 }

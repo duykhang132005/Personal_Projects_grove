@@ -44,6 +44,8 @@ type config struct {
 	GoogleClientID string   // GOOGLE_CLIENT_ID, your OAuth client id
 	AllowedOrigins []string // ALLOWED_ORIGINS, comma separated
 	TrustProxy     bool     // TRUST_PROXY, default false; set to 1 on Render
+	TursoURL       string   // TURSO_DATABASE_URL, empty means use the local DATABASE_PATH file
+	TursoToken     string   // TURSO_AUTH_TOKEN, secret; never log it
 }
 
 func loadConfig() config {
@@ -54,6 +56,8 @@ func loadConfig() config {
 		GoogleClientID: os.Getenv("GOOGLE_CLIENT_ID"),
 		AllowedOrigins: splitOrigins(getenv("ALLOWED_ORIGINS", defaultOrigin)),
 		TrustProxy:     parseBool(os.Getenv("TRUST_PROXY")),
+		TursoURL:       strings.TrimSpace(os.Getenv("TURSO_DATABASE_URL")),
+		TursoToken:     strings.TrimSpace(os.Getenv("TURSO_AUTH_TOKEN")),
 	}
 }
 
@@ -72,11 +76,18 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	st, err := store.OpenSQLite(ctx, cfg.DatabasePath)
+	// store.Open uses Turso when TURSO_DATABASE_URL is set, otherwise the
+	// local SQLite file. dbDesc is safe to log: it never includes the token.
+	st, dbDesc, err := store.Open(ctx, store.DBConfig{
+		Path:       cfg.DatabasePath,
+		TursoURL:   cfg.TursoURL,
+		TursoToken: cfg.TursoToken,
+	})
 	if err != nil {
 		return err
 	}
 	defer st.Close()
+	logger.Info("database ready", "db", dbDesc)
 
 	var verifier auth.Verifier = auth.DisabledVerifier{}
 	if cfg.GoogleClientID == "" {
